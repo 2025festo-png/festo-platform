@@ -459,51 +459,7 @@ function fitWelcomeText() {
             });
         }
 
-        async function loadAllContent() {
-            const gallery = document.getElementById('contentGallery');
-            try {
-                const [memoriesRes, mediaRes] = await Promise.all([
-                    fetch(`${BACKEND_URL}/api/events/${eventId}/memories`, { headers: { 'Accept': 'application/json' }, cache: 'no-store' }),
-                    fetch(`${BACKEND_URL}/api/events/${eventId}/media`, { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
-                ]);
-
-                if (!memoriesRes.ok) console.error('❌ Gabim në marrjen e memories, status:', memoriesRes.status);
-                if (!mediaRes.ok) console.error('❌ Gabim në marrjen e media, status:', mediaRes.status);
-
-                const memories = memoriesRes.ok ? await memoriesRes.json() : [];
-                const mediaItems = mediaRes.ok ? await mediaRes.json() : [];
-                let allItems = [];
-                memories.forEach(m => {
-                    allItems.push({ name: m.name || 'Anonim', text: m.text || '', created_at: m.timestamp || m.created_at || new Date().toISOString() });
-                });
-                mediaItems.forEach(m => {
-                    allItems.push({ name: m.name || 'Anonim', message: m.message || '', file_url: m.file_url, created_at: m.created_at || new Date().toISOString(), isMedia: true, mediaType: m.type || 'photo' });
-                });
-                allItems.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-                if (allItems.length === 0) {
-                    gallery.innerHTML = '<div class="memory-empty">📭 Ende nuk ka momente të ndara. Bëhu i pari!</div>';
-                    return;
-                }
-                gallery.innerHTML = allItems.map(item => {
-                    if (item.isMedia) {
-                        let mediaHtml = '';
-                        if (item.mediaType === 'photo') {
-                            mediaHtml = `<div class="mem-media"><img src="${item.file_url}" alt="${escapeHtml(item.name)}" loading="lazy"></div>`;
-                        } else if (item.mediaType === 'video') {
-                            mediaHtml = `<div class="mem-media"><video controls preload="metadata"><source src="${item.file_url}" type="video/mp4">Shfletuesi juaj nuk mbështet videon.</video></div>`;
-                        }
-                        const typeLabel = item.mediaType === 'photo' ? '📸 Foto' : '🎥 Video';
-                        const typeClass = item.mediaType === 'photo' ? 'photo' : 'video';
-                        return `<div class="memory-item"><div class="mem-header"><strong>${escapeHtml(item.name)}</strong><span class="mem-type ${typeClass}">${typeLabel}</span></div>${item.message ? `<div class="mem-text">💬 ${escapeHtml(item.message)}</div>` : ''}${mediaHtml}<div class="mem-time">${new Date(item.created_at).toLocaleString('sq-AL')}</div></div>`;
-                    } else {
-                        return `<div class="memory-item"><div class="mem-header"><strong>${escapeHtml(item.name)}</strong><span class="mem-type message">💬 Urim</span></div><div class="mem-text">${escapeHtml(item.text)}</div><div class="mem-time">${new Date(item.created_at).toLocaleString('sq-AL')}</div></div>`;
-                    }
-                }).join('');
-            } catch (error) {
-                console.error('❌ Gabim në ngarkimin e përmbajtjeve:', error);
-                gallery.innerHTML = '<div class="memory-empty">❌ Gabim në ngarkimin e përmbajtjeve.</div>';
-            }
-        }
+async function loadAllContent() {}
 
         async function loadEvent() {
             try {
