@@ -370,21 +370,22 @@
         let currentPrimary = 'findTable';
 
         function fitTextToContainer(el, maxSize, minSize) {
-            if (!el || !el.parentElement) return;
-            const parentWidth = el.parentElement.clientWidth;
-            if (!parentWidth) return;
-            let fontSize = maxSize;
-            el.style.fontSize = fontSize + 'px';
-            while (el.scrollWidth > parentWidth && fontSize > minSize) {
-                fontSize -= 0.5;
-                el.style.fontSize = fontSize + 'px';
-            }
-        }
+    if (!el || !el.parentElement) return;
+    const cs = getComputedStyle(el.parentElement);
+    const parentWidth = el.parentElement.clientWidth
+        - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!parentWidth) return;
+    let fontSize = maxSize;
+    el.style.fontSize = fontSize + 'px';
+    while (el.scrollWidth > parentWidth && fontSize > minSize) {
+        fontSize -= 0.5;
+        el.style.fontSize = fontSize + 'px';
+    }
+}
 
-        function fitWelcomeText() {
-            fitTextToContainer(document.querySelector('.welcome-line'), 40, 18);
-            fitTextToContainer(document.querySelector('.welcome-names'), 42, 16);
-        }
+function fitWelcomeText() {
+    fitTextToContainer(document.querySelector('.welcome-names'), 64, 28);
+}
         window.addEventListener('resize', fitWelcomeText);
 
         function switchSection(sectionName) {
