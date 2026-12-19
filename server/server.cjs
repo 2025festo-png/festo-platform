@@ -579,23 +579,7 @@ app.post('/api/events/:eventId/media', async (req, res) => {
 // MERR MEDIAT (publik) — vetëm fushat e nevojshme për mysafirin,
 // pa event_id/cloudinary_id (të brendshme, s'duhet t'i shohë askush)
 // ============================================================
-app.get('/api/events/:eventId/media', async (req, res) => {
-    try {
-        const { eventId } = req.params;
-        const event = await resolveEvent(eventId);
-        if (!event) {
-            return res.status(404).json({ error: 'Eventi nuk u gjet' });
-        }
-        const result = await pool.query(
-            'SELECT id, name, type, message, file_url, thumbnail_url, table_number, created_at FROM media WHERE event_id = $1 ORDER BY created_at DESC',
-            [event.id]
-        );
-        res.json(result.rows);
-    } catch (error) {
-        console.error('❌ Error fetching media:', error);
-        res.status(500).json({ error: error.message });
-    }
-});
+
 
 // ============================================================
 // RUAJ KUJTIM (publik)
@@ -643,23 +627,6 @@ app.post('/api/events/:eventId/memory', messageLimiter, async (req, res) => {
 // ============================================================
 // MERR KUJTIMET (publik) — vetëm fushat e nevojshme, pa event_id
 // ============================================================
-app.get('/api/events/:eventId/memories', async (req, res) => {
-    try {
-        const { eventId } = req.params;
-        const event = await resolveEvent(eventId);
-        if (!event) {
-            return res.status(404).json({ error: 'Eventi nuk u gjet' });
-        }
-        const result = await pool.query(
-            'SELECT id, name, text, table_number, timestamp FROM memories WHERE event_id = $1 ORDER BY timestamp DESC',
-            [event.id]
-        );
-        res.json(result.rows);
-    } catch (error) {
-        console.error('❌ Error fetching memories:', error);
-        res.status(500).json({ error: error.message });
-    }
-});
 
 // ============================================================
 // ADMIN 🔐
