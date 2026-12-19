@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FestO - Gjej Vendin. Ndaj Gëzimin.</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Parisienne&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --festo-gold: #D4A84C;
@@ -65,11 +64,10 @@
         .d4 { font-size: 1.0rem; animation-delay: 1.2s; }
         .d5 { font-size: 0.6rem; animation-delay: 1.6s; }
         @keyframes floatStar { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; } 50% { transform: translateY(-8px) scale(1.2); opacity: 0.9; } }
-        .welcome-message { text-align: center; padding: 24px 16px 18px; margin-bottom: 20px; flex-shrink: 0; background: var(--festo-white); border: 2px solid var(--festo-gold); border-radius: 28px; }
+        .welcome-message { text-align: center; padding: 6px 0 26px; flex-shrink: 0; border-bottom: 1px solid rgba(212, 168, 76, 0.1); margin-bottom: 20px; }
         .welcome-message .welcome-line { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 400; text-transform: uppercase; letter-spacing: 4px; line-height: 1.5; color: var(--festo-black); display: block; }
-        .welcome-message .welcome-names { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 4rem; line-height: 1.15; color: #9A7A2E; margin-top: 4px; white-space: nowrap; display: inline-block; max-width: 100%; }
-        .welcome-message .welcome-names .amp { color: #9A7A2E; padding: 0 6px; font-style: normal; }.primary-section { flex: 1; display: flex; flex-direction: column; padding: 10px 0 5px 0; }
-        .primary-section.hidden { display: none; }
+        .welcome-message .welcome-names { font-family: 'Parisienne', cursive; font-weight: 400; font-size: 4rem; line-height: 1.2; color: var(--festo-gold-dark); margin-top: 6px; white-space: nowrap; display: inline-block; max-width: 100%; }
+        .welcome-message .welcome-names .amp { color: var(--festo-gold-dark); padding: 0 6px; font-style: normal; }
         .main-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--festo-black); margin-bottom: 4px; text-align: center; }
         .main-title .highlight-black { color: var(--festo-black); font-weight: 700; }
         .main-sub { text-align: center; font-size: 0.8rem; color: var(--festo-gray); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 6px; }
@@ -178,7 +176,7 @@
             .stars-divider { gap: 6px; margin-top: 6px; }
             .d1 { font-size: 0.6rem; } .d2 { font-size: 0.9rem; } .d3 { font-size: 1.1rem; } .d4 { font-size: 0.8rem; } .d5 { font-size: 0.5rem; }
             .main-title { font-size: 1.1rem; }
-            .welcome-message { padding: 20px 12px 14px; margin-bottom: 12px; }
+            .welcome-message { padding: 4px 0 14px; margin-bottom: 12px; }
             .welcome-message .welcome-line { font-size: 0.8rem; letter-spacing: 3px; }
             .table-number { font-size: 2.5rem; }
             .form-group input { padding: 18px 16px 6px 16px; padding-left: 18px; }
@@ -369,11 +367,9 @@
         };
         let currentPrimary = 'findTable';
 
-        function fitTextToContainer(el, maxSize, minSize) {
+       function fitTextToContainer(el, maxSize, minSize) {
     if (!el || !el.parentElement) return;
-    const cs = getComputedStyle(el.parentElement);
-    const parentWidth = el.parentElement.clientWidth
-        - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const parentWidth = el.parentElement.clientWidth;
     if (!parentWidth) return;
     let fontSize = maxSize;
     el.style.fontSize = fontSize + 'px';
